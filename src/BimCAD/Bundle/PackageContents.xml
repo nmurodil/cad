@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0"
+                    AppVersion="0.4.0"
+                    ProductCode="{7C1E4B2A-9D31-4F8C-8E52-B6A3D7F10C41}"
+                    UpgradeCode="{2F5A8D63-4B17-4C90-A1E8-3D6C9B25F47E}"
+                    Name="BimCAD"
+                    Description="BimCAD - AutoCAD uchun loyiha hujjatlari plagini"
+                    Author="BimCAD"
+                    ProductType="Application">
+  <CompanyDetails Name="BimCAD" />
+  <Components Description="AutoCAD 2024">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.3" />
+    <ComponentEntry AppName="BimCAD"
+                    Version="0.4.0"
+                    ModuleName="./Contents/2024/BimCAD.dll"
+                    AppDescription="BimCAD plagini"
+                    LoadOnAutoCADStartup="True"
+                    LoadOnCommandInvocation="False">
+      <Commands GroupName="BIMCAD">
+        <Command Global="BIMCAD" Local="BIMCAD" />
+        <Command Global="BIMINFO" Local="BIMINFO" />
+        <Command Global="BIMSPEC" Local="BIMSPEC" />
+        <Command Global="BIMAREA" Local="BIMAREA" />
+        <Command Global="BIMWALL" Local="BIMWALL" />
+        <Command Global="BIMWALLSET" Local="BIMWALLSET" />
+        <Command Global="BIMDOOR" Local="BIMDOOR" />
+        <Command Global="BIMWINDOW" Local="BIMWINDOW" />
+        <Command Global="BIMSLIDE" Local="BIMSLIDE" />
+        <Command Global="BIMROOMS" Local="BIMROOMS" />
+        <Command Global="BIMPDF" Local="BIMPDF" />
+        <Command Global="BIMLAYERS" Local="BIMLAYERS" />
+        <Command Global="BIMABOUT" Local="BIMABOUT" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>
