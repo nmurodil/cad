@@ -1,0 +1,42 @@
+_.NETLOAD
+C:\Users\Murod1l\Desktop\CAD\src\BimCAD\bin\Release\BimCAD.dll
+BIMWALL
+0,0
+6000,0
+
+BIMDOOR
+last
+2000,0
+BIMWINDOW
+last
+3000,0
+(princ "\nDIMS-BEFORE:")
+(setq ss (ssget "_X" '((0 . "DIMENSION"))))
+(setq n (sslength ss) i 0)
+(repeat n
+  (setq en (ssname ss i))
+  (setq el (entget en))
+  (princ "\nDIM layer=")
+  (princ (cdr (assoc 8 el)))
+  (princ " measurement=")
+  (princ (cdr (assoc 42 el)))
+  (setq ed (cdr (assoc 360 el)))
+  (if ed (princ (dictsearch ed "BIMCAD_DIM")))
+  (setq i (1+ i))
+)
+BIMSLIDE
+last
+4000,0
+(princ "\nDIMS-AFTER:")
+(setq ss (ssget "_X" '((0 . "DIMENSION")))
+      n (sslength ss)
+      i 0)
+(repeat n
+  (setq en (ssname ss i))
+  (setq el (entget en))
+  (princ "\nDIM measurement=")
+  (princ (cdr (assoc 42 el)))
+  (setq i (1+ i))
+)
+(princ "\nDONE")
+(command "_.QUIT" "_Y")

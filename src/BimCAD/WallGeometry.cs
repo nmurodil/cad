@@ -19,6 +19,9 @@ namespace BimCAD
 
             BlockTableRecord space = (BlockTableRecord)tr.GetObject(db.CurrentSpaceId, OpenMode.ForWrite);
 
+            // Uzunlik va ochilish masofalari har qayta qurishda yangilanadi.
+            Dimensions.AddAll(tr, db, space, wall);
+
             foreach (double[] segment in Segments(wall))
                 AddPiece(tr, space, wall, segment[0], segment[1]);
 
@@ -140,7 +143,8 @@ namespace BimCAD
 
                 if (!entity.Layer.StartsWith(Walls.LayerName, StringComparison.OrdinalIgnoreCase) &&
                     !entity.Layer.StartsWith(Openings.DoorLayer, StringComparison.OrdinalIgnoreCase) &&
-                    !entity.Layer.StartsWith(Openings.WindowLayer, StringComparison.OrdinalIgnoreCase))
+                    !entity.Layer.StartsWith(Openings.WindowLayer, StringComparison.OrdinalIgnoreCase) &&
+                    !entity.Layer.StartsWith(Dimensions.LayerName, StringComparison.OrdinalIgnoreCase))
                     continue;
 
                 string owner = OwnerWallId(tr, entity);
@@ -161,6 +165,10 @@ namespace BimCAD
             WallData wall = WallData.ReadFrom(tr, entity);
             if (wall != null)
                 return wall.Id;
+
+            string dimensionOwner = Dimensions.OwnerWallId(tr, entity);
+            if (dimensionOwner != null)
+                return dimensionOwner;
 
             ResultBuffer opening = WallData.ReadRaw(tr, entity, Openings.RecordKey);
             if (opening == null)
