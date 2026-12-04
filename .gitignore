@@ -1,6 +1,15 @@
+# Qurilish natijalari
 bin/
 obj/
 build/
+*.exe
+*.zip
+
+# Visual Studio
+.vs/
 *.user
 *.suo
-.vs/
+
+# Test natijalari (skriptlar saqlanadi)
+test/*_out.txt
+test/*.log
