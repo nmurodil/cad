@@ -6,17 +6,18 @@ Oxirgi yangilanish: 2026-12-03
 
 ## Hozirgi holat (ishlaydigan)
 
-- Versiya: **0.4.0** (`bash build.sh` → `BimCAD_Setup.exe`, `BimCAD_Uninstall.exe`).
+- Versiya: **0.5.0** (`bash build.sh` → `BimCAD_Setup.exe`, `BimCAD_Uninstall.exe`).
 - O'rnatish: per-user `%APPDATA%\Autodesk\ApplicationPlugins\BimCAD.bundle`.
 - Buyruqlar: `BIMCAD`, `BIMINFO`, `BIMSPEC`, `BIMAREA`, `BIMROOMS`, `BIMPDF`,
-  `BIMLAYERS`, `BIMABOUT`, `BIMWALL`, `BIMWALLSET`, `BIMDOOR`, `BIMWINDOW`, `BIMSLIDE`.
+  `BIMLAYERS`, `BIMABOUT`, `BIMWALL`, `BIMWALLSET`, `BIMWALLHEIGHT`, `BIMDOOR`,
+  `BIMWINDOW`, `BIMSLIDE`, `BIMFINISH`.
 - Devor: o'q bo'ylab belgilangan qalinlikda; ma'lumot Xrecord `BIMCAD_WALL`
   (o'q, qalinlik, ochilishlar ro'yxati) ichida.
 - Eshik/deraza: devor ichida haqiqiy prayom (devor bo'laklarga bo'linadi),
   `BIMCAD-DOOR` / `BIMCAD-WINDOW` qatlamlarida; `BIMSLIDE` bilan devor bo'ylab suriladi.
 - Tekshirish usuli: `accoreconsole` + `.scr` (tanlash uchun `last`), natija LISP bilan dump qilinadi.
 
-## Saqlangan YANGI talablar (2026-12-03, hali boshlanmagan)
+## Saqlangan talablar (2026-12-03) — T1, T2, T3 BAJARILDI (0.5.0)
 
 ### T1. Chizishda o'lchamlar avtomatik chiqsin
 
@@ -49,11 +50,25 @@ Oxirgi yangilanish: 2026-12-03
 4. `BIMSPEC` ga devor maydoni ustuni; prayom yuzasi (kenglik × balandlik) ayriladi.
 5. Har qadam `accoreconsole` bilan tekshiriladi, keyin `bash build.sh` va `/silent` o'rnatish.
 
+## Bajarilgan ishlar (2026-12-04)
+
+- **T2** — `WallData.Height` (standart 3000 mm, Xrecord oxirida; eski 0.4.0 yozuvlari
+  balandliksiz o'qiladi va 3000 oladi). `BIMWALLHEIGHT` tanlangan devor(lar) balandligini
+  o'zgartiradi; oxirgi qiymat `HKCU\Software\BimCAD\Wall\WallHeight` da eslab qolinadi.
+  `BIMWALLSET` oynasida qalinlik va standart balandlik birga sozlanadi.
+- **T1** — `Dimensions.cs`: `BIMCAD-DIM` qatlamida `AlignedDimension` — devor uzunligi va
+  har bir ochilishning devor boshidan o'rtasigacha masofasi. Har `Rebuild` da eski
+  o'lchamlar o'chirilib, yangilari qo'yiladi (sljitda avtomatik yangilanadi).
+  O'lchamlar Xrecord `BIMCAD_DIM` (wallId, LEN/OFF, openingId) bilan devorga bog'langan.
+- **T3** — `Finish.cs`, `BIMFINISH`: tanlangan devorlar bo'yicha jadval — uzunlik,
+  balandlik, prayom maydoni va sof pardoz maydoni (uzunlik × balandlik − prayomlar).
+  Ochilish balandligi: eshik 2100, deraza 1200 mm (Xrecordda saqlanadi).
+- Har qadam `accoreconsole` bilan tekshirilgan; natijalar `test/` papkasida.
+
 ## Keyingi qadamlar tartibi
 
-1. T2 (balandlik) — poydevor, chunki T3 shunga tayanadi.
-2. T1 (o'lchamlar) — devor va ochilishlar uchun.
-3. T3 (maydon / pardozlash hisobi).
+T1/T2/T3 bajarildi. Keyingi g'oyalar: devor burchaklarini kesish, ochilishlar ustma-ust
+Tushishini tekshirish, grip bilan sljit, o'lcham matni balandligini sozlash.
 
 ## Eslatmalar (muhim texnik tafsilotlar)
 

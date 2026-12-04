@@ -71,7 +71,8 @@ namespace BimCAD
             tab.Panels.Add(MakePanel("Loyiha",
                 Button("Loyiha\nma'lumotlari", "BIMINFO", "Loyiha nomi, kodi, buyurtmachi va masshtabni kiritish", "L", Color.FromRgb(0x1F, 0x6F, 0xB2)),
                 Button("Spetsifikatsiya", "BIMSPEC", "Tanlangan obyektlar bo'yicha spetsifikatsiya jadvalini yaratish", "S", Color.FromRgb(0x2E, 0x8B, 0x57)),
-                Button("Maydon\nhisobi", "BIMAREA", "Tanlangan konturlar maydonini m2 da hisoblash", "M", Color.FromRgb(0xB2, 0x6C, 0x1F))));
+                Button("Maydon\nhisobi", "BIMAREA", "Tanlangan konturlar maydonini m2 da hisoblash", "M", Color.FromRgb(0xB2, 0x6C, 0x1F)),
+                Button("Pardoz\nhisobi", "BIMFINISH", "Devor maydoni (prayomlar ayirilgan) bo'yicha jadval", "F", Color.FromRgb(0x8A, 0x6B, 0x1F))));
 
             tab.Panels.Add(MakePanel("Arxitektura",
                 Button("Devor", "BIMWALL", "Devor o'qi bo'ylab belgilangan qalinlikda devor chizish", "D", Color.FromRgb(0x2F, 0x5D, 0x7A)),

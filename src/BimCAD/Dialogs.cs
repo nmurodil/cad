@@ -16,7 +16,7 @@ namespace BimCAD
             StartPosition = FormStartPosition.CenterScreen;
             MaximizeBox = false;
             MinimizeBox = false;
-            ClientSize = new Size(430, 700);
+            ClientSize = new Size(430, 740);
             Font = new Font("Segoe UI", 9f);
             BackColor = Color.White;
 
@@ -51,13 +51,14 @@ namespace BimCAD
             y = AddButton("Spetsifikatsiya jadvali (BIMSPEC)", "BIMSPEC", y);
             y = AddButton("Maydon hisobi (BIMAREA)", "BIMAREA", y);
             y = AddButton("Xonalar eksplikatsiyasi (BIMROOMS)", "BIMROOMS", y);
+            y = AddButton("Pardozlash hisobi (BIMFINISH)", "BIMFINISH", y);
             y = AddButton("PDF ga chiqarish (BIMPDF)", "BIMPDF", y);
             y = AddButton("Standart qatlamlar (BIMLAYERS)", "BIMLAYERS", y);
 
             Button about = new Button
             {
                 Text = "Ilova haqida",
-                Location = new Point(20, 648),
+                Location = new Point(20, 688),
                 Size = new Size(130, 32)
             };
             about.Click += delegate { SelectedCommand = "BIMABOUT"; DialogResult = DialogResult.OK; };
@@ -65,7 +66,7 @@ namespace BimCAD
             Button close = new Button
             {
                 Text = "Yopish",
-                Location = new Point(280, 648),
+                Location = new Point(280, 688),
                 Size = new Size(130, 32)
             };
             close.Click += delegate { DialogResult = DialogResult.Cancel; };
@@ -330,7 +331,7 @@ namespace BimCAD
                        Environment.NewLine +
                        "Buyruqlar: BIMCAD, BIMINFO, BIMWALL, BIMWALLSET," + Environment.NewLine +
                        "BIMWALLHEIGHT, BIMDOOR, BIMWINDOW, BIMSLIDE, BIMSPEC," + Environment.NewLine +
-                       "BIMAREA, BIMROOMS, BIMPDF, BIMLAYERS, BIMABOUT." + Environment.NewLine +
+                       "BIMAREA, BIMROOMS, BIMFINISH, BIMPDF, BIMLAYERS, BIMABOUT." + Environment.NewLine +
                        Environment.NewLine +
                        "Barcha buyruqlar AutoCAD buyruq satridan ham ishlaydi.",
                 Location = new Point(22, 62),

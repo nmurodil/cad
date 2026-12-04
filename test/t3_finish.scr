@@ -1,0 +1,21 @@
+_.NETLOAD
+C:\Users\Murod1l\Desktop\CAD\src\BimCAD\bin\Release\BimCAD.dll
+BIMWALL
+0,0
+6000,0
+
+BIMDOOR
+last
+2000,0
+BIMWINDOW
+last
+3000,0
+BIMFINISH
+all
+
+5000,5000
+(setq ss (ssget "_X" '((0 . "ACAD_TABLE"))))
+(princ "\nTABLES:")
+(princ (sslength ss))
+(princ "\nDONE")
+(command "_.QUIT" "_Y")

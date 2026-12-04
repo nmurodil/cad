@@ -28,6 +28,7 @@
         <Command Global="BIMWINDOW" Local="BIMWINDOW" />
         <Command Global="BIMSLIDE" Local="BIMSLIDE" />
         <Command Global="BIMROOMS" Local="BIMROOMS" />
+        <Command Global="BIMFINISH" Local="BIMFINISH" />
         <Command Global="BIMPDF" Local="BIMPDF" />
         <Command Global="BIMLAYERS" Local="BIMLAYERS" />
         <Command Global="BIMABOUT" Local="BIMABOUT" />

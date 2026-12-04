@@ -9,6 +9,7 @@ using Exception = System.Exception;
 [assembly: CommandClass(typeof(BimCAD.PdfExport))]
 [assembly: CommandClass(typeof(BimCAD.Walls))]
 [assembly: CommandClass(typeof(BimCAD.Openings))]
+[assembly: CommandClass(typeof(BimCAD.Finish))]
 
 namespace BimCAD
 {
