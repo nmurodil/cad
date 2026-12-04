@@ -11,7 +11,7 @@ namespace BimCAD.Setup
     internal static class Installer
     {
         public const string ProductName = "BimCAD";
-        public const string Version = "0.4.0";
+        public const string Version = "0.5.0";
 
         private const string BundleName = "BimCAD.bundle";
 

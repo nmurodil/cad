@@ -20,15 +20,20 @@ namespace BimCAD
         public string Id;
         public double Offset;
         public double Width;
+        public double Height;
     }
 
     /// <summary>Devor ma'lumoti: o'q, qalinlik va ochilishlar ro'yxati (Xrecord ichida).</summary>
     internal sealed class WallData
     {
         public const string RecordKey = "BIMCAD_WALL";
+        public const double DefaultHeight = 3000.0;
+        public const double DefaultDoorHeight = 2100.0;
+        public const double DefaultWindowHeight = 1200.0;
 
         public string Id;
         public double Thickness;
+        public double Height = DefaultHeight;
         public Point3d Start;
         public Point3d End;
         public readonly List<Opening> Openings = new List<Opening>();
@@ -93,7 +98,8 @@ namespace BimCAD
                 new TypedValue((int)DxfCode.Real, Start.X),
                 new TypedValue((int)DxfCode.Real, Start.Y),
                 new TypedValue((int)DxfCode.Real, End.X),
-                new TypedValue((int)DxfCode.Real, End.Y)
+                new TypedValue((int)DxfCode.Real, End.Y),
+                new TypedValue((int)DxfCode.Real, Height)
             };
 
             foreach (Opening opening in Openings)
@@ -102,6 +108,7 @@ namespace BimCAD
                 values.Add(new TypedValue((int)DxfCode.Text, opening.Id));
                 values.Add(new TypedValue((int)DxfCode.Real, opening.Offset));
                 values.Add(new TypedValue((int)DxfCode.Real, opening.Width));
+                values.Add(new TypedValue((int)DxfCode.Real, OpeningHeight(opening)));
             }
 
             return new ResultBuffer(values.ToArray());
@@ -126,7 +133,19 @@ namespace BimCAD
                 new Point3d(ToDouble(values[3].Value), ToDouble(values[4].Value), 0.0),
                 new Point3d(ToDouble(values[5].Value), ToDouble(values[6].Value), 0.0));
 
-            for (int i = 7; i + 3 < values.Length; i += 4)
+            // 0.4.0 formatida balandlik maydoni yo'q edi: u bo'lsa, ochilishlar
+            // 5 talik (kod, id, offset, kenglik, balandlik), aks holda 4 talik.
+            int index = 7;
+            if (values.Length > 7 && values[7].Value is double)
+            {
+                double height = ToDouble(values[7].Value);
+                wall.Height = height > 0.0 ? height : DefaultHeight;
+                index = 8;
+            }
+
+            int stride = values.Length > index + 4 && values[index + 4].Value is double ? 5 : 4;
+
+            for (int i = index; i + stride - 1 < values.Length; i += stride)
             {
                 Opening opening = new Opening
                 {
@@ -135,8 +154,13 @@ namespace BimCAD
                         : OpeningKind.Door,
                     Id = values[i + 1].Value as string,
                     Offset = ToDouble(values[i + 2].Value),
-                    Width = ToDouble(values[i + 3].Value)
+                    Width = ToDouble(values[i + 3].Value),
+                    Height = stride == 5 ? ToDouble(values[i + 4].Value) : 0.0
                 };
+
+                if (opening.Height <= 0.0)
+                    opening.Height = DefaultOpeningHeight(opening.Kind);
+
                 wall.Openings.Add(opening);
             }
 
@@ -146,6 +170,16 @@ namespace BimCAD
         public static string OpeningCode(OpeningKind kind)
         {
             return kind == OpeningKind.Window ? "W" : "D";
+        }
+
+        public static double DefaultOpeningHeight(OpeningKind kind)
+        {
+            return kind == OpeningKind.Window ? DefaultWindowHeight : DefaultDoorHeight;
+        }
+
+        private static double OpeningHeight(Opening opening)
+        {
+            return opening.Height > 0.0 ? opening.Height : DefaultOpeningHeight(opening.Kind);
         }
 
         public void WriteTo(Transaction tr, DBObject target)

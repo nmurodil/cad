@@ -78,7 +78,8 @@ namespace BimCAD
                 Button("Eshik", "BIMDOOR", "Devor ichida eshik ochilishi (prayom) ochish", "E", Color.FromRgb(0x8C, 0x5A, 0x2F)),
                 Button("Deraza", "BIMWINDOW", "Devor ichida deraza ochilishi (prayom) ochish", "R", Color.FromRgb(0x4A, 0x7A, 0x4A)),
                 Button("Sljit", "BIMSLIDE", "Eshik yoki derazani devor bo'ylab surish", "S", Color.FromRgb(0x6B, 0x4A, 0x7A)),
-                Button("Devor\nqalinligi", "BIMWALLSET", "Devor qalinligini sozlash", "Q", Color.FromRgb(0x3D, 0x6E, 0x8C))));
+                Button("Devor\nqalinligi", "BIMWALLSET", "Devor qalinligi va standart balandligini sozlash", "Q", Color.FromRgb(0x3D, 0x6E, 0x8C)),
+                Button("Balandlik", "BIMWALLHEIGHT", "Tanlangan devorni balandligini o'zgartirish", "B", Color.FromRgb(0x4F, 0x7A, 0x9C))));
 
             tab.Panels.Add(MakePanel("Chiqarish",
                 Button("Xonalar\neksplikatsiyasi", "BIMROOMS", "Xona nomi, maydoni va perimetri bo'yicha jadval yaratish", "X", Color.FromRgb(0x8A, 0x4B, 0x6B)),

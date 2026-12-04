@@ -1,0 +1,29 @@
+_.NETLOAD
+C:\Users\Murod1l\Desktop\CAD\src\BimCAD\bin\Release\BimCAD.dll
+BIMWALL
+0,0
+6000,0
+
+BIMWALLHEIGHT
+last
+
+2500
+BIMWALL
+6000,0
+9000,0
+
+(setq ss (ssget "_X" '((0 . "LWPOLYLINE"))))
+(setq n (sslength ss) i 0)
+(repeat n
+  (setq en (ssname ss i))
+  (setq ed (cdr (assoc 360 (entget en))))
+  (if ed
+    (progn
+      (princ "\nWALLREC:")
+      (princ (dictsearch ed "BIMCAD_WALL"))
+    )
+  )
+  (setq i (1+ i))
+)
+(princ "\nDONE")
+(command "_.QUIT" "_Y")

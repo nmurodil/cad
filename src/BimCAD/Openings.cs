@@ -173,7 +173,8 @@ namespace BimCAD
                     Kind = kind,
                     Id = Guid.NewGuid().ToString("N"),
                     Offset = offset,
-                    Width = width
+                    Width = width,
+                    Height = WallData.DefaultOpeningHeight(kind)
                 };
 
                 wall.Openings.Add(opening);

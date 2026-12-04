@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ApplicationPackage SchemaVersion="1.0"
-                    AppVersion="0.4.0"
+                    AppVersion="0.5.0"
                     ProductCode="{7C1E4B2A-9D31-4F8C-8E52-B6A3D7F10C41}"
                     UpgradeCode="{2F5A8D63-4B17-4C90-A1E8-3D6C9B25F47E}"
                     Name="BimCAD"
@@ -11,7 +11,7 @@
   <Components Description="AutoCAD 2024">
     <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.3" />
     <ComponentEntry AppName="BimCAD"
-                    Version="0.4.0"
+                    Version="0.5.0"
                     ModuleName="./Contents/2024/BimCAD.dll"
                     AppDescription="BimCAD plagini"
                     LoadOnAutoCADStartup="True"
@@ -23,6 +23,7 @@
         <Command Global="BIMAREA" Local="BIMAREA" />
         <Command Global="BIMWALL" Local="BIMWALL" />
         <Command Global="BIMWALLSET" Local="BIMWALLSET" />
+        <Command Global="BIMWALLHEIGHT" Local="BIMWALLHEIGHT" />
         <Command Global="BIMDOOR" Local="BIMDOOR" />
         <Command Global="BIMWINDOW" Local="BIMWINDOW" />
         <Command Global="BIMSLIDE" Local="BIMSLIDE" />

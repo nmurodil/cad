@@ -16,7 +16,7 @@ namespace BimCAD
             StartPosition = FormStartPosition.CenterScreen;
             MaximizeBox = false;
             MinimizeBox = false;
-            ClientSize = new Size(430, 680);
+            ClientSize = new Size(430, 700);
             Font = new Font("Segoe UI", 9f);
             BackColor = Color.White;
 
@@ -44,6 +44,7 @@ namespace BimCAD
             y = AddButton("Loyiha ma'lumotlari (BIMINFO)", "BIMINFO", y);
             y = AddButton("Devor chizish (BIMWALL)", "BIMWALL", y);
             y = AddButton("Devor qalinligi (BIMWALLSET)", "BIMWALLSET", y);
+            y = AddButton("Devor balandligi (BIMWALLHEIGHT)", "BIMWALLHEIGHT", y);
             y = AddButton("Eshik qo'yish (BIMDOOR)", "BIMDOOR", y);
             y = AddButton("Deraza qo'yish (BIMWINDOW)", "BIMWINDOW", y);
             y = AddButton("Eshik/derazani sljit qilish (BIMSLIDE)", "BIMSLIDE", y);
@@ -56,7 +57,7 @@ namespace BimCAD
             Button about = new Button
             {
                 Text = "Ilova haqida",
-                Location = new Point(20, 628),
+                Location = new Point(20, 648),
                 Size = new Size(130, 32)
             };
             about.Click += delegate { SelectedCommand = "BIMABOUT"; DialogResult = DialogResult.OK; };
@@ -64,7 +65,7 @@ namespace BimCAD
             Button close = new Button
             {
                 Text = "Yopish",
-                Location = new Point(280, 628),
+                Location = new Point(280, 648),
                 Size = new Size(130, 32)
             };
             close.Click += delegate { DialogResult = DialogResult.Cancel; };
@@ -194,24 +195,30 @@ namespace BimCAD
         }
     }
 
-    /// <summary>BIMWALLSET buyrug'i uchun qalinlik oynasi.</summary>
+    /// <summary>BIMWALLSET buyrug'i uchun qalinlik va balandlik oynasi.</summary>
     internal sealed class WallSettingsForm : Form
     {
         private readonly NumericUpDown _thickness = new NumericUpDown();
+        private readonly NumericUpDown _height = new NumericUpDown();
 
         public double Thickness
         {
             get { return (double)_thickness.Value; }
         }
 
-        public WallSettingsForm(double current)
+        public double WallHeightValue
         {
-            Text = "BimCAD — devor qalinligi";
+            get { return (double)_height.Value; }
+        }
+
+        public WallSettingsForm(double thickness, double height)
+        {
+            Text = "BimCAD — devor parametrlari";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             StartPosition = FormStartPosition.CenterScreen;
             MaximizeBox = false;
             MinimizeBox = false;
-            ClientSize = new Size(360, 210);
+            ClientSize = new Size(360, 310);
             Font = new Font("Segoe UI", 9f);
 
             Label caption = new Label
@@ -227,18 +234,35 @@ namespace BimCAD
             _thickness.Maximum = 1000;
             _thickness.Increment = 10;
             _thickness.DecimalPlaces = 0;
-            _thickness.Value = (decimal)(current < 50 ? 50 : current > 1000 ? 1000 : current);
+            _thickness.Value = (decimal)(thickness < 50 ? 50 : thickness > 1000 ? 1000 : thickness);
+
+            Label heightCaption = new Label
+            {
+                Text = "Devor balandligi, mm:",
+                Location = new Point(20, 62),
+                AutoSize = true
+            };
+
+            _height.Location = new Point(170, 58);
+            _height.Size = new Size(90, 26);
+            _height.Minimum = 500;
+            _height.Maximum = 20000;
+            _height.Increment = 100;
+            _height.DecimalPlaces = 0;
+            _height.Value = (decimal)(height < 500 ? 500 : height > 20000 ? 20000 : height);
 
             Label hint = new Label
             {
-                Text = "Tez tanlash:",
-                Location = new Point(20, 70),
+                Text = "Tez tanlash (qalinlik):",
+                Location = new Point(20, 108),
                 AutoSize = true,
                 ForeColor = Color.FromArgb(0x55, 0x5E, 0x6B)
             };
 
             Controls.Add(caption);
             Controls.Add(_thickness);
+            Controls.Add(heightCaption);
+            Controls.Add(_height);
             Controls.Add(hint);
 
             int[] presets = { 120, 200, 250, 380, 510 };
@@ -248,7 +272,7 @@ namespace BimCAD
                 Button button = new Button
                 {
                     Text = value.ToString(),
-                    Location = new Point(x, 96),
+                    Location = new Point(x, 134),
                     Size = new Size(58, 30)
                 };
                 button.Click += delegate { _thickness.Value = value; };
@@ -259,7 +283,7 @@ namespace BimCAD
             Button ok = new Button
             {
                 Text = "Saqlash",
-                Location = new Point(112, 156),
+                Location = new Point(112, 220),
                 Size = new Size(110, 32),
                 DialogResult = DialogResult.OK
             };
@@ -267,7 +291,7 @@ namespace BimCAD
             Button cancel = new Button
             {
                 Text = "Bekor qilish",
-                Location = new Point(230, 156),
+                Location = new Point(230, 220),
                 Size = new Size(110, 32),
                 DialogResult = DialogResult.Cancel
             };
@@ -305,8 +329,8 @@ namespace BimCAD
                 Text = "AutoCAD 2024 uchun loyiha hujjatlari plagini." + Environment.NewLine +
                        Environment.NewLine +
                        "Buyruqlar: BIMCAD, BIMINFO, BIMWALL, BIMWALLSET," + Environment.NewLine +
-                       "BIMDOOR, BIMWINDOW, BIMSLIDE, BIMSPEC, BIMAREA," + Environment.NewLine +
-                       "BIMROOMS, BIMPDF, BIMLAYERS, BIMABOUT." + Environment.NewLine +
+                       "BIMWALLHEIGHT, BIMDOOR, BIMWINDOW, BIMSLIDE, BIMSPEC," + Environment.NewLine +
+                       "BIMAREA, BIMROOMS, BIMPDF, BIMLAYERS, BIMABOUT." + Environment.NewLine +
                        Environment.NewLine +
                        "Barcha buyruqlar AutoCAD buyruq satridan ham ishlaydi.",
                 Location = new Point(22, 62),
